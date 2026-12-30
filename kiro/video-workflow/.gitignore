@@ -1,0 +1,6 @@
+.cache/
+videos/*/composition/.hyperframes/
+videos/*/composition/node_modules/
+videos/*/.generate.lock
+videos/*/renders/.render.lock
+*.tmp-*

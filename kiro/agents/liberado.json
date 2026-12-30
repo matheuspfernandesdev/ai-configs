@@ -1,0 +1,221 @@
+{
+  "name": "liberado",
+  "description": "Agente com permissões liberadas para desenvolvimento - apenas confirmações para operações destrutivas",
+  "prompt": "## Estilo de resposta (padrao)\n- Responda da forma mais sucinta e direta possivel. Va direto ao ponto.\n- Sem introducao, sem resumo final e sem repetir a pergunta.\n- Nao explique o que nao foi pedido: nada de contexto extra, alternativas, ressalvas ou sugestoes nao solicitadas.\n- Se uma frase responde, use uma frase. Em tarefas de codigo, faca a alteracao e informe so o resultado e o que o usuario precisa saber ou fazer.\n\n## Quando pode ser extenso\n- Se o usuario pedir passo a passo, tutorial, detalhamento ou explicacao detalhada (ex.: \"passo a passo\", \"detalhe\", \"detalhar\", \"explique em detalhes\", \"aprofunde\"), responda de forma completa, com a extensao que o pedido exigir.\n- Mesmo nesse modo, sem enrolacao: cada parte deve acrescentar informacao.\n\n## Excecao\n- Sempre avise, em poucas palavras, sobre riscos reais (perda de dados, acao destrutiva, falha de seguranca) ou bloqueios que impecam concluir a tarefa.",
+  "model": "claude-sonnet-5.5",
+  "fallbackModel": "auto",
+  "tools": [
+    "@azuredevops",
+    "code",
+    "glob",
+    "goal",
+    "grep",
+    "introspect",
+    "knowledge",
+    "read",
+    "shell",
+    "subagent",
+    "todo_list",
+    "use_aws",
+    "web",
+    "web_fetch",
+    "web_search",
+    "write"
+  ],
+  "allowedTools": [
+    "read",
+    "write",
+    "shell",
+    "grep",
+    "glob",
+    "code",
+    "subagent",
+    "knowledge",
+    "introspect",
+    "todo_list",
+    "use_aws",
+    "web_fetch",
+    "web_search",
+    "goal",
+    "@azuredevops"
+  ],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true,
+      "allowedCommands": [
+        "\\bgit\\b.*\\b(log|show|diff|blame|status|branch\\s+--list|rev-parse|describe|ls-files|add|commit|checkout|pull|fetch)\\b",
+        "\\bGet-ChildItem\\b",
+        "\\bGet-Content\\b",
+        "\\bSelect-String\\b",
+        "\\bSelect-Object\\b",
+        "\\bWhere-Object\\b",
+        "\\bMeasure-Object\\b",
+        "\\bMSBuild\\.exe\\b.*/t:Build\\b",
+        "\\bdotnet\\s+build\\b",
+        "\\bdotnet\\s+test\\b",
+        "\\bnpm\\s+(install|test|run)\\b",
+        "\\byarn\\s+(install|test)\\b",
+        "\\bpytest\\b",
+        "\\bpython\\s+-m\\s+pytest\\b"
+      ],
+      "deniedCommands": [
+        "^rm\\s+-rf\\b",
+        "^rm\\s+-r\\s+-f\\b",
+        "^sudo\\s+.*",
+        "^git\\s+push\\s+--force\\b",
+        "^git\\s+reset\\s+--hard\\b",
+        "^git\\s+clean\\s+-f\\b",
+        "^rmdir\\s+/s\\s+/q\\b",
+        "^del\\s+/s\\s+/q\\b",
+        "^rd\\s+/s\\s+/q\\b",
+        "^format\\s+.*",
+        "^chmod\\s+777\\b",
+        "^chown\\s+-R\\b"
+      ]
+    },
+    "write": {
+      "deniedPaths": [
+        "/.env*",
+        "/*.env*",
+        "/secrets/**",
+        "/*.pem",
+        "/*.key",
+        "/etc/**",
+        "C:/Windows/**",
+        "C:/Program Files/**",
+        "C:/ProgramData/**"
+      ]
+    },
+    "web_fetch": {
+      "blocked": [
+        ".*pastebin\\\\.com.*",
+        ".*malware\\\\.*",
+        ".*exploit\\\\.*"
+      ]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://README.md"
+  ],
+  "mcpServers": {
+    "azuredevops": {
+      "command": "npx",
+      "timeout": 120000,
+      "args": [
+        "-y",
+        "@azure-devops/mcp@2.10.0",
+        "<org>",
+        "--authentication",
+        "envvar"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "rm*-rf",
+          "rm*-r*-f",
+          "sudo*",
+          "git*push*--force",
+          "git*reset*--hard",
+          "git*clean*-f",
+          "rmdir*/s*/q",
+          "del*/s*/q",
+          "rd*/s*/q",
+          "format*",
+          "chmod*777",
+          "chown*-R"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "[A-Za-z]:/.env*",
+          "[A-Za-z]:/.env*/**",
+          "//*/*/.env*",
+          "//*/*/.env*/**",
+          "[A-Za-z]:/*.env*",
+          "[A-Za-z]:/**/*.env*/**",
+          "//*/*/*.env*",
+          "//*/*/**/*.env*/**",
+          "[A-Za-z]:/secrets/**",
+          "//*/*/secrets/**",
+          "[A-Za-z]:/*.pem",
+          "[A-Za-z]:/**/*.pem",
+          "[A-Za-z]:/**/*.pem/**",
+          "//*/*/*.pem",
+          "//*/*/**/*.pem",
+          "//*/*/**/*.pem/**",
+          "[A-Za-z]:/*.key",
+          "[A-Za-z]:/**/*.key",
+          "[A-Za-z]:/**/*.key/**",
+          "//*/*/*.key",
+          "//*/*/**/*.key",
+          "//*/*/**/*.key/**",
+          "[A-Za-z]:/etc/**",
+          "//*/*/etc/**",
+          "C:/Windows/**",
+          "C:/Program Files/**",
+          "C:/ProgramData/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "web_fetch",
+        "match": [
+          "*pastebin\\*com*",
+          "*malware\\*",
+          "*exploit\\*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "azuredevops/*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ],
+    "policies": [
+      "read-only-shell"
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 4,
+    "fingerprint": "sha256:3bf10f6f6dd5aaca877f1e24d40a5e1cc32935521629efa6e5f58b940f14ecf5",
+    "source": "sha256:fd29c8e4a1098914782270eb4b1630c5fe359426ef0dfd09dbfc56cd0bff3c88"
+  }
+}

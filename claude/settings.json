@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$d=[Console]::In.ReadToEnd()|ConvertFrom-Json;$tp=$d.transcript_path;if($tp-and(Test-Path $tp)){$msgs=Get-Content $tp|ForEach-Object{try{$_|ConvertFrom-Json}catch{}};$last=($msgs|Where-Object{$_.type-eq'assistant'-and$_.message.usage})[-1];if($last){$u=$last.message.usage;$i=[int]$u.input_tokens;$o=[int]$u.output_tokens;$cr=[int]$u.cache_read_input_tokens;$cc=[int]$u.cache_creation_input_tokens;@{systemMessage='Tokens | Input: '+($i+$cr+$cc)+' | Output: '+$o+' | Cache lido: '+$cr+' | Cache criado: '+$cc}|ConvertTo-Json -Compress}}",
+            "shell": "powershell",
+            "statusMessage": "Calculando tokens da sessão..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$raw=[Console]::In.ReadToEnd(); $raw | Out-File -FilePath 'C:\\Temp\\claude_hook_debug.txt' -Encoding utf8",
+            "shell": "powershell",
+            "statusMessage": "Gravando debug de tokens..."
+          }
+        ]
+      }
+    ]
+  },
+  "language": "Português",
+  "effortLevel": "high",
+  "autoUpdatesChannel": "latest",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "theme": "dark",
+  "voiceEnabled": true,
+  "enabledPlugins": {
+    "postman@claude-plugins-official": true
+  }
+}

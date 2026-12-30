@@ -1,0 +1,15 @@
+{
+  "responsePreset": "light",
+  "diffPreset": "dark",
+  "baseTheme": "dark",
+  "themes": {
+    "default": {
+      "variant": "dark",
+      "overrides": {
+        "responsePreset": "light",
+        "diffPreset": "dark",
+        "baseTheme": "dark"
+      }
+    }
+  }
+}

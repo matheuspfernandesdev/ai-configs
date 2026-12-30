@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "plugins": {
+    "postman@claude-plugins-official": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\matheus.pires\\.claude\\plugins\\cache\\claude-plugins-official\\postman\\2.0.1",
+        "version": "2.0.1",
+        "installedAt": "2026-10-14T14:49:58.177Z",
+        "lastUpdated": "2026-10-14T14:49:58.177Z",
+        "gitCommitSha": "0128d24704cfa71170d9df3b9fdc81959238be12"
+      }
+    ]
+  }
+}

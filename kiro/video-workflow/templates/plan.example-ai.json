@@ -1,0 +1,179 @@
+{
+  "schema": "video-plan/v1",
+  "id": "exemplo-ia",
+  "title": "Farol Velho (teaser)",
+  "version": 1,
+  "brief": {
+    "request": "Teaser cinematográfico de 16 segundos para a reabertura do Farol Velho, com clima de mistério, versão vertical para redes e a data no final.",
+    "goal": "O espectador sente curiosidade e guarda a data da reabertura.",
+    "audience": "moradores da cidade, nas redes sociais e no telão da praça",
+    "language": "pt-BR",
+    "tone": "misterioso e acolhedor",
+    "cta": "Reabertura 20/03",
+    "must_include": ["o farol aceso", "a data 20/03"],
+    "must_avoid": ["pessoas reconhecíveis"],
+    "assumptions": [
+      "sem narração: o teaser vive de imagem e som",
+      "versão 9:16 com o quadro inteiro sobre fundo desfocado, feita a partir do 16:9",
+      "título em Playfair Display dourado, porque a marca não tem fonte própria publicada"
+    ],
+    "user_assets": []
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_s": 16,
+    "variants": [{ "name": "9x16", "width": 1080, "height": 1920, "fit": "blur" }]
+  },
+  "look": {
+    "medium": "Live-action cinematográfico: lente anamórfica 35 mm, grão fino de película 4%, neblina baixa, luar frio azul-petróleo e uma única luz quente âmbar no farol.",
+    "ground": { "color": "#0E1A22", "texture": "grão de película 4% (media-treatment) sobre os clipes" },
+    "ink": "#F2E6CF",
+    "accent": { "color": "#E8A33D", "where": "só na luz do farol e na data da cartela final" },
+    "fonts": {
+      "display": { "family": "Playfair Display", "weight": 700, "size_px": 132, "tracking_pct": 6 },
+      "body": { "family": "Inter", "weight": 400, "size_px": 46, "tracking_pct": 12 }
+    },
+    "depth": "faixas de cinema pretas de 132 px em cima e embaixo nas cenas s01 a s03; vinheta 8%; sem brilho extra na cartela",
+    "grid": "cartela final com título e data centralizados no quadro, dentro da área segura de 80%",
+    "generation_style": "Cinematic live-action film still, anamorphic 35mm lens, shallow depth of field, fine film grain, low sea fog, cold teal moonlight with a single warm amber light source, slow deliberate camera, photorealistic.",
+    "generation_negative": "text, letters, captions, logos, watermark, cartoon, illustration, people, faces, oversaturated colors"
+  },
+  "objects": [
+    {
+      "name": "farol",
+      "description": "torre de pedra cinza com faixas brancas desbotadas, 30 m de altura, lanterna de vidro no topo, sobre rochas escuras à beira-mar"
+    }
+  ],
+  "motion": {
+    "enter": "cartela: título surge por revelação de opacidade e 24 px de subida em 18 frames, power2.out",
+    "move": "push-in lento e linear nas imagens paradas",
+    "exit": "nenhuma animação de saída: corte seco",
+    "camera": "a câmera dos clipes vem do prompt de cada cena; nas imagens paradas, push-in de 8%",
+    "stagger_frames": 6,
+    "transition_default": "corte seco"
+  },
+  "audio": {
+    "narration": { "enabled": false },
+    "music": {
+      "enabled": true,
+      "source": "generated",
+      "model": "google/lyria-3-pro-preview",
+      "prompt": "Dark ambient cinematic score in D minor, about 60 BPM. A low cello drone opens in near silence, a soft wordless female choir pad enters at 8 seconds, the strings swell to a peak at 13 seconds and the piece ends cleanly at 16 seconds. Instrumental only, no lyrics, no drums.",
+      "duration_s": 16,
+      "gain_db": -12,
+      "duck_under_voice": false
+    },
+    "sfx": { "enabled": true },
+    "captions": { "enabled": false }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0,
+      "duration_s": 3,
+      "purpose": "abertura: o farol apagado na neblina",
+      "mode": "ai_image",
+      "mode_reason": "paisagem fotorrealista: código não desenha isso bem; imagem parada com push-in custa menos que um clipe",
+      "visual": "Plano geral à noite: o farol apagado ocupa 45% da altura, à direita do centro (x entre 55% e 70%), sobre rochas escuras; mar com neblina baixa no terço inferior; céu azul-petróleo com lua encoberta.",
+      "hero_move": "push-in linear de 100% para 108% durante os 3 s, centrado no farol",
+      "generation": {
+        "model": "black-forest-labs/flux-3-image-klein",
+        "prompt": "Wide night shot of an old grey stone lighthouse with faded white bands standing on dark wet rocks by the sea, its lantern room dark, low fog rolling over the water in the lower third, overcast teal moonlit sky, the lighthouse placed right of center.",
+        "aspect_ratio": "16:9",
+        "resolution": "1K",
+        "seed": 11
+      },
+      "on_screen_text": [],
+      "narration": "",
+      "sfx": [
+        { "source": "generated", "prompt": "Distant ocean waves breaking on rocks at night with a soft cold wind, no music, no voices", "duration_s": 7, "at_s": 0, "gain_db": -10 }
+      ],
+      "transition_out": "corte seco",
+      "assets": [],
+      "qa": ["o farol aparece inteiro, à direita do centro, com a lanterna apagada", "nenhum texto, letra ou logo gerado na imagem"]
+    },
+    {
+      "id": "s02",
+      "start_s": 3,
+      "duration_s": 6,
+      "purpose": "o farol acende",
+      "mode": "ai_video",
+      "mode_reason": "luz volumétrica atravessando neblina em movimento exige vídeo gerado",
+      "visual": "Mesmo enquadramento da s01: a lanterna do farol acende em âmbar e o facho começa a girar, cortando a neblina da direita para a esquerda; o resto do quadro segue frio e escuro.",
+      "hero_move": "o facho de luz âmbar acende aos 1,2 s e completa meia volta até o fim da cena",
+      "generation": {
+        "model": "google/veo-3.1-lite",
+        "prompt": "The dark lantern of the old stone lighthouse slowly ignites with a warm amber glow, then a volumetric light beam begins to rotate and sweep through the sea fog from right to left. Static locked-off camera, same wide framing, gentle waves below, cold teal night.",
+        "duration_s": 6,
+        "resolution": "720p",
+        "aspect_ratio": "16:9",
+        "generate_audio": false,
+        "seed": 21,
+        "first_frame": "s01"
+      },
+      "on_screen_text": [],
+      "narration": "",
+      "sfx": [
+        { "source": "synth", "recipe": "sub_hit", "freq_hz": 45, "duration_s": 1.6, "at_s": 1.2, "gain_db": -4 },
+        { "source": "bundled", "name": "whoosh-cinematic", "at_s": 2.2, "gain_db": -9 }
+      ],
+      "transition_out": "corte seco",
+      "assets": [],
+      "qa": ["a lanterna está acesa em âmbar e o facho atravessa a neblina", "o farol mantém a forma da s01, sem deformar"]
+    },
+    {
+      "id": "s03",
+      "start_s": 9,
+      "duration_s": 4,
+      "purpose": "close na lente: a luz volta",
+      "mode": "ai_video",
+      "mode_reason": "close de vidro e luz girando, fotorrealista",
+      "visual": "Close extremo da lente de Fresnel do farol girando, preenchendo o quadro; reflexos âmbar deslizam pelos anéis de vidro; fundo escuro.",
+      "hero_move": "a lente gira da esquerda para a direita e um flare âmbar cruza o quadro aos 2,5 s",
+      "generation": {
+        "model": "google/veo-3.1-lite",
+        "prompt": "Extreme close-up of a giant glass Fresnel lighthouse lens slowly rotating, its concentric glass rings catching warm amber light that slides across the frame, dark background, slow push-in.",
+        "duration_s": 4,
+        "resolution": "720p",
+        "aspect_ratio": "16:9",
+        "generate_audio": false,
+        "seed": 31
+      },
+      "on_screen_text": [],
+      "narration": "",
+      "sfx": [{ "source": "synth", "recipe": "noise_riser", "duration_s": 3.5, "at_s": 0.4, "gain_db": -14 }],
+      "transition_out": "corte seco para preto",
+      "assets": [],
+      "qa": ["a lente de vidro ocupa o quadro com reflexos âmbar", "sem texto ou marca d'água"]
+    },
+    {
+      "id": "s04",
+      "start_s": 13,
+      "duration_s": 3,
+      "purpose": "cartela final com a data",
+      "mode": "code",
+      "mode_reason": "texto real e nítido é trabalho de código, sem custo",
+      "visual": "Fundo #0E1A22 liso. 'FAROL VELHO' em Playfair Display 700 132 px #F2E6CF centralizado com o centro em y=470. 'Reabertura 20/03' em Inter 400 46 px #E8A33D centralizado, com topo em y=600.",
+      "hero_move": "o título surge aos 0,2 s (opacidade e 24 px de subida em 18 frames) e a data 0,5 s depois; depois tudo fica parado",
+      "on_screen_text": [
+        { "id": "t1", "text": "FAROL VELHO", "at_s": 0.2, "role": "display" },
+        { "id": "t2", "text": "Reabertura 20/03", "at_s": 0.7, "role": "cta" }
+      ],
+      "narration": "",
+      "sfx": [{ "source": "synth", "recipe": "sub_drop", "freq_hz": [60, 30], "duration_s": 2.5, "at_s": 0, "gain_db": -3 }],
+      "transition_out": "fim: segura o último quadro",
+      "assets": [],
+      "qa": ["'FAROL VELHO' e 'Reabertura 20/03' inteiros e legíveis", "a data está em âmbar #E8A33D"]
+    }
+  ],
+  "banned": [
+    "texto ou logo gerado por IA dentro dos clipes",
+    "cores saturadas ou estilo de desenho animado",
+    "cortes rápidos: no máximo um corte a cada 3 s",
+    "brilho ou neon na cartela final"
+  ],
+  "budget": { "cap_usd": 1.5, "estimated_usd": 0.41 },
+  "notes_for_producer": "Os clipes vêm em 720p: ocupe o quadro inteiro (object-fit cover) e aplique o grão por media-treatment, não por CSS."
+}

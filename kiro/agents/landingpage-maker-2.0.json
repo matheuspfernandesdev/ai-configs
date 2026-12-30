@@ -1,0 +1,95 @@
+{
+  "name": "landingpage-maker-2.0",
+  "description": "Landing page com cara de site de empresa, com 3D em three.js quando você quiser. Primeiro uma entrevista de design (skill landingpage-grilling): uma pergunta por vez, sempre com a opção recomendada, sobre ação principal, público, sensação, seções, movimento e 3D, referências reais com print, cores, letras e imagens; fecha com a bíblia da página e espera o seu ok. Depois define a direção (frontend-design), constrói (emil-design-eng, impeccable e as skills de three.js), revisa com prints em 4 tamanhos de tela, pelo detector da impeccable e pela web-design-guidelines, e entrega pronto para a Vercel.",
+  "welcomeMessage": "Descreva a landing page e mande o que tiver: pasta ou arquivos com textos, logo, fotos e links. Antes de construir eu faço algumas perguntas de design, uma por vez e sempre com uma opção recomendada; responda com a letra, R para a recomendada ou 'siga' para eu decidir o resto. Para pular a entrevista, escreva 'sem perguntas' no pedido. No fim da entrevista eu mostro o resumo e só construo depois do seu ok.",
+  "prompt": "file://../landingpage-workflow/prompts/landingpage-maker-2.0.md",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "web"
+  ],
+  "includeMcpJson": false,
+  "mcpServers": {},
+  "resources": [
+    "skill://~/.kiro/skills/landingpage-grilling/SKILL.md",
+    "skill://~/.kiro/skills/frontend-design/SKILL.md",
+    "skill://~/.kiro/skills/emil-design-eng/SKILL.md",
+    "skill://~/.kiro/skills/web-design-guidelines/SKILL.md",
+    "skill://~/.kiro/skills/threejs-*/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "rm*-rf*",
+          "rm*-r*-f*",
+          "sudo*",
+          "rmdir*/s*",
+          "del*/s*",
+          "rd*/s*",
+          "format*",
+          "git*reset*--hard*",
+          "git*clean*-f*",
+          "git*push*--force*",
+          "npm*publish*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git*push*",
+          "gh*repo*create*",
+          "vercel*",
+          "npx*vercel*",
+          "Remove-Item*",
+          "rm *",
+          "del *"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env*",
+          "**/*.pem",
+          "**/*.key",
+          "**/.kiro/skills/**",
+          "**/.kiro/agents/**",
+          "**/.kiro/landingpage-workflow/**",
+          "C:/Windows/**",
+          "C:/Program Files/**",
+          "C:/Program Files (x86)/**",
+          "C:/ProgramData/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  }
+}

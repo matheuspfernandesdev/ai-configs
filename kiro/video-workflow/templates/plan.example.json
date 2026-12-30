@@ -1,0 +1,182 @@
+{
+  "schema": "video-plan/v1",
+  "id": "exemplo",
+  "title": "Reuniões que poderiam ser um e-mail",
+  "version": 1,
+  "brief": {
+    "request": "Quero um vídeo curto de 20 segundos, em português, para a equipe, mostrando que muitas reuniões poderiam ser um e-mail e dando uma regra simples para decidir.",
+    "goal": "O espectador lembra das três perguntas antes de marcar uma reunião e manda um e-mail quando falta alguma.",
+    "audience": "equipe interna de uma empresa, assistindo no computador",
+    "language": "pt-BR",
+    "tone": "direto e bem-humorado, sem ironia com colegas",
+    "cta": "Mande um e-mail.",
+    "must_include": [
+      "os números 12 de 30 e 18 horas",
+      "as três perguntas: decisão, conversa ao vivo e pauta"
+    ],
+    "must_avoid": ["citar pessoas ou áreas da empresa"],
+    "assumptions": [
+      "os números são de uma equipe fictícia, sem fonte citada",
+      "formato 16:9 para tela de computador",
+      "narração com voz feminina local (Kokoro pf_dora)",
+      "sem música: o usuário não enviou arquivo"
+    ],
+    "user_assets": []
+  },
+  "output": { "width": 1920, "height": 1080, "fps": 30, "duration_s": 20 },
+  "look": {
+    "medium": "Cartolina recortada: formas planas de cor sólida, cantos arredondados de 12 px e sombra dura de 6 px para baixo, sem desfoque; nada fotográfico e sem gradiente.",
+    "ground": { "color": "#DDE7E3", "texture": "nenhuma" },
+    "ink": "#14213D",
+    "accent": {
+      "color": "#F25C2A",
+      "where": "nos números, nos quadrados dispensáveis, nos vistos da lista e no fundo da cena final"
+    },
+    "fonts": {
+      "display": { "family": "Archivo Black", "weight": 400, "size_px": 128, "tracking_pct": -2 },
+      "body": { "family": "Inter", "weight": 700, "size_px": 56, "tracking_pct": 0 }
+    },
+    "depth": "sombra dura 0 6 px 0 rgba(20,33,61,0.18) em quadrados, relógios e caixas; sem grão; sem vinheta",
+    "grid": "margens de 192 px nas laterais e 108 px em cima e embaixo (área segura de 80%); textos alinhados à esquerda em x=192"
+  },
+  "objects": [
+    {
+      "name": "grade de reuniões",
+      "description": "30 quadrados de 96 px com cantos de 12 px, fundo #FFFFFF e borda 4 px #14213D, em 6 colunas x 5 linhas com 16 px de espaço (656 x 544 px no total); cada quadrado é uma reunião do mês."
+    },
+    {
+      "name": "relógio",
+      "description": "círculo de 64 px com fundo #FFFFFF e borda 5 px #14213D; ponteiro das horas de 16 px e dos minutos de 24 px em #14213D, 5 px de espessura, pontas arredondadas, marcando 3h."
+    },
+    {
+      "name": "caixa de seleção",
+      "description": "quadrado de 80 px com cantos de 12 px, fundo #FFFFFF e borda 5 px #14213D; o visto é um V em #F25C2A de 10 px de espessura com pontas arredondadas."
+    }
+  ],
+  "motion": {
+    "enter": "textos: revelação por clip-path da esquerda para a direita em 12 frames, power2.out; formas: escala 0,6 para 1 em 14 frames, back.out(1.6); nada entra só com fade",
+    "move": "power2.inOut",
+    "exit": "nenhuma animação de saída: a cena termina em corte seco",
+    "camera": "nenhuma",
+    "stagger_frames": 2,
+    "transition_default": "corte seco"
+  },
+  "audio": {
+    "narration": { "enabled": true, "source": "kokoro", "voice": "pf_dora", "speed": 1.0 },
+    "music": { "enabled": false },
+    "sfx": { "enabled": true, "source": "bundled" },
+    "captions": { "enabled": false }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "start_s": 0,
+      "duration_s": 5,
+      "purpose": "gancho: o tamanho do problema",
+      "mode": "code",
+      "mode_reason": "número e grade de formas simples: o código desenha com precisão e sem custo",
+      "visual": "Título '12 de 30' em Archivo Black 128 px #14213D com o '12' em #F25C2A, alinhado em x=192 com topo em y=140. Abaixo, a grade de reuniões com canto superior esquerdo em x=192, y=336. À direita da grade, de x=928 a x=1728, o texto 'reuniões não tinham nada para decidir' em Inter 700 56 px #14213D, em até 2 linhas, centralizado na vertical com a grade.",
+      "hero_move": "De 1,4 s a 2,4 s, os 12 primeiros quadrados na ordem de leitura trocam de #FFFFFF para #F25C2A, um a um (stagger 2 frames, cada troca em 6 frames, power2.out). Antes disso, a grade entra de 0 a 0,8 s com escala 0,6 para 1 (stagger 1 frame).",
+      "on_screen_text": [
+        { "id": "t1", "text": "12 de 30", "at_s": 0.3, "role": "display" },
+        { "id": "t2", "text": "reuniões não tinham nada para decidir", "at_s": 1.4, "role": "body" }
+      ],
+      "narration": "Doze das nossas trinta reuniões não tinham nada para decidir.",
+      "sfx": [{ "name": "pop", "at_s": 1.4 }],
+      "transition_out": "corte seco",
+      "assets": [],
+      "qa": [
+        "'12 de 30' aparece inteiro, com o '12' em laranja #F25C2A",
+        "a grade tem 30 quadrados e exatamente 12 estão laranja",
+        "'reuniões não tinham nada para decidir' está legível, com acentos",
+        "nenhum texto a menos de 192 px das laterais"
+      ]
+    },
+    {
+      "id": "s02",
+      "start_s": 5,
+      "duration_s": 5,
+      "purpose": "o custo do problema",
+      "mode": "code",
+      "mode_reason": "contador e ícones simples desenhados em SVG",
+      "visual": "'18 horas' em Archivo Black 128 px #F25C2A, alinhado em x=192 com topo em y=260. Abaixo, com centro em y=560, uma linha de 18 relógios espaçados 16 px, de x=192 a x=1616. Abaixo, com topo em y=660, o texto 'da equipe, em um mês' em Inter 700 56 px #14213D.",
+      "hero_move": "O número conta de 0 a 18 entre 0,4 s e 1,6 s (power2.out, só inteiros) enquanto os 18 relógios entram da esquerda para a direita com escala 0,6 para 1 (back.out(1.6), 14 frames, stagger 2 frames) a partir de 0,4 s.",
+      "on_screen_text": [
+        { "id": "t1", "text": "18 horas", "at_s": 0.4, "role": "display" },
+        { "id": "t2", "text": "da equipe, em um mês", "at_s": 1.2, "role": "body" }
+      ],
+      "narration": "Isso somou dezoito horas da equipe que poderiam ter virado trabalho.",
+      "sfx": [{ "name": "whoosh-short", "at_s": 0.3 }],
+      "transition_out": "corte seco",
+      "assets": [],
+      "qa": [
+        "'18 horas' completo, em laranja #F25C2A",
+        "18 relógios em uma linha, todos inteiros e visíveis",
+        "'da equipe, em um mês' legível"
+      ]
+    },
+    {
+      "id": "s03",
+      "start_s": 10,
+      "duration_s": 6,
+      "purpose": "a regra: três perguntas antes de marcar",
+      "mode": "code",
+      "mode_reason": "lista com caixas de seleção desenhada em HTML e SVG",
+      "visual": "Título 'Antes de marcar:' em Archivo Black 96 px #14213D, em x=192 com topo em y=150. Três perguntas empilhadas, alinhadas em x=192, com centros em y=440, y=600 e y=760: cada linha tem uma caixa de seleção e, 40 px à direita dela, a pergunta em Inter 700 56 px #14213D.",
+      "hero_move": "Cada pergunta aparece por revelação clip-path da esquerda para a direita em 12 frames (power2.out) no seu at_s; 0,5 s depois, o visto laranja é desenhado na caixa em 8 frames (stroke-dashoffset, power1.out) junto com um clique.",
+      "on_screen_text": [
+        { "id": "t1", "text": "Antes de marcar:", "at_s": 0.2, "role": "display" },
+        { "id": "t2", "text": "Tem uma decisão a tomar?", "at_s": 0.6, "role": "body" },
+        { "id": "t3", "text": "Precisa de conversa ao vivo?", "at_s": 1.4, "role": "body" },
+        { "id": "t4", "text": "Tem pauta escrita?", "at_s": 2.2, "role": "body" }
+      ],
+      "narration": "Antes de marcar, pergunte: tem decisão, precisa de conversa e tem pauta?",
+      "sfx": [
+        { "name": "click", "at_s": 1.1 },
+        { "name": "click", "at_s": 1.9 },
+        { "name": "click", "at_s": 2.7 }
+      ],
+      "transition_out": "corte seco para a varredura laranja da s04",
+      "assets": [],
+      "qa": [
+        "o título e as três perguntas estão legíveis e alinhados em x=192",
+        "as três caixas têm o visto laranja",
+        "nenhum texto a menos de 192 px das laterais"
+      ]
+    },
+    {
+      "id": "s04",
+      "start_s": 16,
+      "duration_s": 4,
+      "purpose": "chamada final",
+      "mode": "code",
+      "mode_reason": "tipografia sobre fundo de cor sólida",
+      "visual": "Na entrada da cena, uma faixa #F25C2A varre o quadro da esquerda para a direita em 10 frames (power2.inOut) e vira o fundo inteiro. 'Faltou um?' em Archivo Black 120 px #14213D, em x=192 com topo em y=330. 'Mande um e-mail.' em Archivo Black 120 px #FFFFFF, em x=192 com topo em y=490.",
+      "hero_move": "A varredura laranja de 0 a 0,33 s; 'Faltou um?' revela por clip-path em 0,3 s; 'Mande um e-mail.' revela por clip-path em 1,0 s, com o sino. Depois tudo fica parado até o fim.",
+      "on_screen_text": [
+        { "id": "t1", "text": "Faltou um?", "at_s": 0.3, "role": "display" },
+        { "id": "t2", "text": "Mande um e-mail.", "at_s": 1.0, "role": "cta" }
+      ],
+      "narration": "Se faltar algum, mande um e-mail.",
+      "sfx": [{ "name": "chime", "at_s": 1.0 }],
+      "transition_out": "fim: segura o último quadro",
+      "assets": [],
+      "qa": [
+        "fundo laranja #F25C2A no quadro inteiro",
+        "'Faltou um?' em azul-marinho e 'Mande um e-mail.' em branco, ambos inteiros",
+        "os dois textos começam em x=192"
+      ]
+    }
+  ],
+  "banned": [
+    "fundo escuro com elementos pequenos flutuando no meio",
+    "brilho, neon, lens flare e partículas decorativas",
+    "degradês e cartões de vidro",
+    "tudo centralizado",
+    "elementos entrando só com fade, ou todos ao mesmo tempo",
+    "texto que se mexe enquanto é lido",
+    "três cartões lado a lado"
+  ],
+  "budget": { "cap_usd": 1.5, "estimated_usd": 0 },
+  "notes_for_producer": "Os números são fictícios: não acrescente fonte de dados nem rodapé."
+}

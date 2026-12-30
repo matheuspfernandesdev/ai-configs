@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "azuredevops": {
+      "command": "npx",
+      "args": ["-y", "@azure-devops/mcp@2.10.0", "<org>", "--authentication", "envvar"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}

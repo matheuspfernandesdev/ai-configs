@@ -1,0 +1,133 @@
+{
+  "name": "video-director",
+  "description": "Diretor de vídeo. Antes do plano, abre a sala de roteiristas (skill video-writers-room): pergunta, uma por vez, só o que o pedido não respondeu, explica o efeito de cada opção em quem assiste, marca a recomendada e mostra o que sai sem IA e de graça; no fim monta a conta do vídeo e você escolhe quanto gastar, contando refações, e a faixa de preço dos clipes; fecha com a bíblia do vídeo e espera o seu ok. 'siga' decide o resto das escolhas criativas; 'sem perguntas' no pedido pula a entrevista. Depois pesquisa o material, faz em código o que não precisa de IA, gera no OpenRouter só o resto dentro do orçamento, escreve e valida o plano (videos/<id>/plan.json), manda revisar e delega a produção ao video-producer. Também aplica alterações em vídeos já entregues.",
+  "welcomeMessage": "Descreva o vídeo. Antes do plano eu faço algumas perguntas, uma por vez e sempre com uma opção recomendada; responda 'siga' para eu decidir o resto das escolhas criativas, ou escreva 'sem perguntas' no pedido. Quanto gastar e a faixa de preço dos clipes você escolhe. No fim eu mostro o resumo e o custo e espero o seu ok antes de gastar.",
+  "prompt": "file://../video-workflow/prompts/video-director.md",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "web",
+    "subagent/video-plan-reviewer",
+    "subagent/video-producer"
+  ],
+  "includeMcpJson": false,
+  "mcpServers": {},
+  "resources": [
+    "skill://~/.kiro/skills/video-planning/SKILL.md",
+    "skill://~/.kiro/skills/video-writers-room/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "subagent",
+        "match": [
+          "video-plan-reviewer",
+          "video-producer"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "match": [
+          "*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "videos/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "videos/*/state.json",
+          "videos/*/estimate.json",
+          "videos/*/generations.json",
+          "videos/*/history/**",
+          "videos/*/renders/**",
+          "C:/Users/matheus.pires/.kiro/video-workflow/config/**",
+          "C:/Users/matheus.pires/.kiro/video-workflow/tools/**",
+          "C:/Users/matheus.pires/.kiro/video-workflow/templates/**",
+          "C:/Users/matheus.pires/.kiro/video-workflow/prompts/**",
+          "C:/Users/matheus.pires/.kiro/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/plan.mjs *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/hf.mjs *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/generate.mjs *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/doctor.mjs*",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/setup-tts.mjs",
+          "ffprobe *",
+          "ffmpeg *",
+          "Get-ChildItem *",
+          "Get-Content *",
+          "Get-Date*",
+          "Select-String *",
+          "Select-Object*",
+          "Sort-Object*",
+          "Measure-Object*",
+          "Format-Table*",
+          "Format-List*",
+          "Out-String*",
+          "ConvertFrom-Json*",
+          "Test-Path *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "curl*",
+          "Invoke-WebRequest*",
+          "Invoke-RestMethod*",
+          "iwr *",
+          "irm *",
+          "wget*"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "name": "guard-paid-apis-shell",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "node C:/Users/matheus.pires/.kiro/video-workflow/tools/hooks/guard-paid-apis.mjs"
+      },
+      "timeout": 15
+    },
+    {
+      "name": "guard-paid-apis-web",
+      "trigger": "PreToolUse",
+      "matcher": "web",
+      "action": {
+        "type": "command",
+        "command": "node C:/Users/matheus.pires/.kiro/video-workflow/tools/hooks/guard-paid-apis.mjs"
+      },
+      "timeout": 15
+    }
+  ]
+}

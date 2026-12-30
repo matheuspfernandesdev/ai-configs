@@ -1,0 +1,68 @@
+{
+  "hyperframes": {
+    "cli_version": "0.10.36",
+    "telemetry": false
+  },
+  "requirements": {
+    "node_min": "22.19.0",
+    "ffmpeg_min_major": 6,
+    "python_min": "3.10.0",
+    "disk_free_gb_min": 5
+  },
+  "budget": {
+    "default_cap_usd": 1.5,
+    "max_cap_usd": 1.5,
+    "estimate_margin": 1.1,
+    "approval": "auto"
+  },
+  "openrouter": {
+    "key_env": "OPENROUTER_VIDEO_API_KEY",
+    "poll_interval_s": 10,
+    "run_timeout_min": 25,
+    "catalog_cache_min": 60,
+    "max_attempts_per_item": 3
+  },
+  "models": {
+    "video": "google/veo-3.1-lite",
+    "video_alternatives": [
+      "x-ai/grok-imagine-video-1.5-lite",
+      "google/veo-3.1-fast",
+      "minimax/hailuo-3-max",
+      "alibaba/happyhorse-1.1"
+    ],
+    "image": "black-forest-labs/flux-3-image-klein",
+    "image_alternatives": ["sourceful/riverflow-v2-fast", "qwen/qwen-image-3", "bytedance-seed/seedream-5-0-lite"],
+    "narration": "microsoft/mai-voice-2.1-flash",
+    "narration_voices_pt_br": [
+      "pt-BR-Luana:MAI-Voice-2.1-Flash",
+      "pt-BR-Harper:MAI-Voice-2.1-Flash",
+      "pt-BR-Caio:MAI-Voice-2.1-Flash",
+      "pt-BR-Pedro:MAI-Voice-2.1-Flash",
+      "pt-BR-Rafael:MAI-Voice-2.1-Flash",
+      "pt-BR-Grant:MAI-Voice-2.1-Flash"
+    ],
+    "sfx": "bytedance-seed/seed-audio-1-0",
+    "music": "google/lyria-3-pro-preview",
+    "music_prices_usd": {
+      "google/lyria-3-pro-preview": 0.08,
+      "google/lyria-3-clip-preview": 0.04
+    },
+    "music_fixed_seconds": {
+      "google/lyria-3-clip-preview": 30
+    }
+  },
+  "limits": {
+    "max_review_rounds": 2,
+    "max_producer_runs_per_version": 2,
+    "max_renders_per_version": 4,
+    "max_fix_attempts_per_error": 3
+  },
+  "defaults": {
+    "language": "pt-BR",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "narration_words_per_second": 2.3,
+    "narration_words_per_second_max": 2.8
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "video-plan-reviewer",
+  "description": "Revisa um plano de vídeo (videos/<id>/plan.json) do jeito que o produtor vai ler, sem a conversa, incluindo prompts de geração por IA e custo, e diz se ele está pronto para produção (READY) ou o que corrigir (NEEDS_CHANGES). Use antes de aprovar um plano.",
+  "prompt": "file://../video-workflow/prompts/video-plan-reviewer.md",
+  "tools": [
+    "read",
+    "shell"
+  ],
+  "includeMcpJson": false,
+  "mcpServers": {},
+  "resources": [],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "skill",
+        "match": [
+          "*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/plan.mjs validate *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/plan.mjs review *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/plan.mjs status *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/plan.mjs diff *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/generate.mjs estimate *",
+          "node C:/Users/matheus.pires/.kiro/video-workflow/tools/generate.mjs models *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "hooks": [
+    {
+      "name": "guard-paid-apis-shell",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "node C:/Users/matheus.pires/.kiro/video-workflow/tools/hooks/guard-paid-apis.mjs"
+      },
+      "timeout": 15
+    },
+    {
+      "name": "guard-paid-apis-web",
+      "trigger": "PreToolUse",
+      "matcher": "web",
+      "action": {
+        "type": "command",
+        "command": "node C:/Users/matheus.pires/.kiro/video-workflow/tools/hooks/guard-paid-apis.mjs"
+      },
+      "timeout": 15
+    }
+  ]
+}

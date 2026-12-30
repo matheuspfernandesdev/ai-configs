@@ -1,0 +1,63 @@
+{
+  "chat.verbosity.tui": {
+    "filters": [
+      "all",
+      "-subagent"
+    ],
+    "display": {
+      "showToolReasoning": false,
+      "toolArgsMode": "block",
+      "showElapsed": false,
+      "subagent": {
+        "pipeline": false,
+        "prompts": false,
+        "roles": false,
+        "deps": false,
+        "responses": false
+      },
+      "thinkingDisplay": "expanded",
+      "showThinkingContent": true,
+      "showWriteDiffs": true,
+      "showTasks": true,
+      "persistOutput": false,
+      "argsMaxLines": null,
+      "outputMaxLines": 5,
+      "argsMaxChars": null,
+      "outputMaxChars": null
+    }
+  },
+  "chat.showThinking": "expanded",
+  "chat.disableWrap": false,
+  "chat.historyMode": "session",
+  "chat.defaultAgent": "liberado",
+  "chat.modelDefaults": {
+    "claude-opus-5.5": {
+      "output_config": {
+        "effort": "xhigh"
+      }
+    },
+    "claude-haiku-5.5": {
+      "output_config": {
+        "effort": "xhigh"
+      }
+    },
+    "claude-sonnet-5.5": {
+      "output_config": {
+        "effort": "xhigh"
+      }
+    }
+  },
+  "chat.agentEngine": "v3",
+  "chat.enableAutoAgentUpgrade": true,
+  "chat.modelPicker.lastUsed": {
+    "claude-sonnet-5.5": 1798308396412,
+    "claude-opus-5.5": 1798590820504,
+    "claude-haiku-5.5": 1798312358428,
+    "gpt-5.6-sol": 1797604515418,
+    "claude-opus-5": 1796758685338
+  },
+  "chat.sessionDashboard.indexResponses": true,
+  "chat.sessionDashboard.groupBy": "recency",
+  "chat.sessionDashboard.scope": "all",
+  "chat.sessionDashboard.sortBy": "last-used"
+}
